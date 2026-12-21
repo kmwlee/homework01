@@ -1,0 +1,196 @@
+{% load  static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+    }
+    table.center {
+    margin-left: auto; 
+    margin-right: auto;
+    }
+    </style>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href={% static "css/all.css" %} />
+      <!-- Bootstrap -->
+      <link rel="stylesheet" href={% static "css/bootstrap.css" %} />
+      <!-- Custom -->
+      <link rel="stylesheet" href={% static "css/style.css" %} />
+      <script src={% static "js/jquery-3.3.1.min.js" %} ></script>
+      <script src={% static "js/bootstrap.bundle.min.js" %} ></script>
+      <script src={% static "js/main.js" %} ></script>
+      <script src={% static "js/lightbox.min.js" %} ></script>
+      <script src={% static "js/modal.js" %} ></script>
+  </head>
+  <body>
+    <!--</div>-->
+    {% if restaurants %}
+        <h4 style="text-align: center; color:SlateBlue;">Model Restaurants Data</h4>
+          <table class="center">
+          <tr>
+            <th>Name</th>
+            <th>Cuisine</th>
+            <th>Address</th>
+            <th>Phone</th>
+          </tr>
+          {% for restaurant in restaurants %}
+            <tr>
+              <td>{{ restaurant.name }}</td>
+              <td>{{ restaurant.cuisine }}</td>
+              <td>{{ restaurant.address }}</td>
+              <td>{{ restaurant.phone}}</td>
+            </tr>
+          {% endfor %}
+          </table>
+          <div class="row">
+            <div class="col-sm"></div>
+            <div class="col-sm"></div>
+            <div class="col-sm">
+              <form action={% url 'pages:delete_restaurants' %}>
+                <button class="btn btn-info btn-block" type="submit">Delete Restaurants data</button>
+              </form>  
+            </div> 
+
+            <div class="col-sm">
+              <form action={% url 'pages:export_restaurants' %}>
+                <button class="btn btn-info btn-block" type="submit">Export Restaurants data</button>
+              </form>  
+            </div> 
+            <div class="col-sm"></div>
+            <div class="col-sm"></div>
+          </div>
+          <br/>
+        {% else %}
+          <div class="col-md-12">
+            <h4 style="text-align: center; color:SlateBlue;">No Restaurants data</h4>
+          </div>
+          <div class="row">
+            <div class="col-sm"></div>
+            <div class="col-sm">            
+              <form action={% url 'pages:import_restaurants' %}>
+                  <label for="file">Select Restaurants file</label>
+                  <input type="file" name="inputfile" id="inputfile" class="form-control-file">
+                  <button class="btn btn-info btn-block" type="submit">Import Restaurant file</button>
+                  <button class="btn btn-info btn-block" type="reset">Clear selection</button>
+              </form>
+            </div> 
+            <div class="col-sm"></div>
+          </div>
+          <br/>
+          <br/>
+        {% endif %}
+
+        {% if bookings %}
+        <h4 style="text-align: center; color:MediumSeaGreen;">Model Bookings Data</h4>
+        <table class="center">
+        <tr>
+          <th>Cust_name</th>
+          <th>Datetime</th>
+          <th>Phone</th>
+          <th>Num of persons</th>
+        </tr>
+       {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.cust_name}}</td>
+          <td>{{ booking.datetime}}</td>
+          <td>{{ booking.phone}}</td>
+          <td>{{ booking.num_persons}}</td>
+        </tr>
+        {% endfor %}
+       </table>
+       <div class="row">
+        <div class="col-sm"></div>      
+        <div class="col-sm"></div>
+          <div class="col-sm">
+            <form action={% url 'pages:delete_bookings' %}>
+                <button class="btn btn-success btn-block" type="submit">Delete Bookings data</button>
+            </form>  
+          </div> 
+          <div class="col-sm">
+              <form action={% url 'pages:export_bookings' %}>
+                <button class="btn btn-success btn-block" type="submit">Export Bookings data</button>
+              </form>  
+          </div> 
+          <div class="col-sm"></div>
+          <div class="col-sm"></div>
+        </div>
+        <br/>
+      {% else %}
+       <h4 style="text-align: center; color:MediumSeaGreen;">No Bookings data</h4>
+       <div class="row">
+            <div class="col-sm"></div>
+            <div class="col-sm">
+              <form action={% url 'pages:import_bookings' %}>
+                  <label for="file">Select Bookings file</label>
+                  <input type="file" name="inputfile" id="inputfile" class="form-control-file">
+                  <button class="btn btn-success btn-block" type="submit">Import Bookings file</button>
+                  <button class="btn btn-success btn-block" type="reset">Clear selection</button>
+              </form>  
+            </div> 
+            <div class="col-sm"></div>
+          </div>
+          <br/>
+       <br/>
+    {% endif %}
+
+    {% if suppliers %}
+        <h4 style="text-align: center; color:orange">Model Suppliers Data</h4>
+        <table class="center">
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Leadtime</th>
+          <th>Phone</th>
+        </tr>
+       {% for supplier in suppliers %}
+        <tr>
+          <td>{{ supplier.name}}</td>
+          <td>{{ supplier.category}}</td>
+          <td>{{ supplier.leadtime}}</td>
+          <td>{{ supplier.phone}}</td>
+        </tr>
+        {% endfor %}
+       </table>
+        <div class="row">
+        <div class="col-sm"></div>
+        <div class="col-sm"></div>
+        <div class="col-sm">
+          <form action={% url 'pages:delete_suppliers' %}>
+              <button class="btn btn-warning btn-block" type="submit">Delete Suppliers data</button>
+          </form>  
+        </div> 
+        <div class="col-sm">
+              <form action={% url 'pages:export_suppliers' %}>
+                <button class="btn btn-warning btn-block" type="submit">Export Suppliers data</button>
+              </form>  
+          </div> 
+          <div class="col-sm"></div>
+          <div class="col-sm"></div>
+        </div>
+        <div class="col-sm">
+        </div>
+        <br/>
+      {% else %}
+       <h4 style="text-align: center; color:orange">No Suppliers data</h4>
+      <div class="row">
+            <div class="col-sm">
+            </div>
+            <div class="col-sm">
+              <form action={% url 'pages:import_suppliers' %}>
+                  <label for="file">Select Suppliers file</label>
+                  <input type="file" name="inputfile" id="inputfile" class="form-control-file">
+                  <button class="btn btn-warning btn-block" type="submit">Import Suppliers file</button>
+                  <button class="btn btn-warning btn-block" type="reset">Clear selection</button>
+              </form>  
+            </div> 
+            <div class="col-sm"></div>
+          </div>
+          <br/>
+    {% endif %}
+  </body>
+</html>
